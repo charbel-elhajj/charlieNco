@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { CharlieAvatar } from "@/components/mascot/CharlieAvatar";
+import { CHARLIE_AVATAR_ALT } from "@/components/mascot/CharlieAvatar";
+import { MASCOT_BLOB_CLASS } from "@/components/mascot/CharlieMascotStage";
 import { Button } from "@/components/ui/Button";
-import { BUSINESS, HEADER_CTA, MASCOT_AVATAR_SRC, PRIMARY_NAV_LINKS } from "@/data/site";
+import { BUSINESS, HEADER_CTA, MASCOT_HEAD_SRC, PRIMARY_NAV_LINKS } from "@/data/site";
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -16,10 +18,21 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-full py-1 pr-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          className="flex items-center gap-3 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
           onClick={() => setIsMenuOpen(false)}
         >
-          <CharlieAvatar src={MASCOT_AVATAR_SRC} size="sm" animation="hover" />
+          <span className="relative flex size-14 shrink-0 items-center justify-center transition-transform duration-300 hover:scale-110 hover:rotate-[10deg]">
+            <span aria-hidden="true" className={`absolute -inset-1 ${MASCOT_BLOB_CLASS}`} />
+            <Image
+              src={MASCOT_HEAD_SRC}
+              alt={CHARLIE_AVATAR_ALT}
+              width={56}
+              height={56}
+              priority
+              unoptimized
+              className="relative z-10 h-12 w-12 shrink-0 object-contain select-none"
+            />
+          </span>
           <span className="flex flex-col text-left leading-tight">
             <span className="text-base font-bold tracking-tight text-brand">{BUSINESS.legalName}</span>
             <span className="text-xs text-muted">{BUSINESS.city} · {BUSINESS.department}</span>

@@ -3,16 +3,34 @@ import { LandingSection } from "@/components/landing/LandingSection";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { BUSINESS } from "@/data/site";
 
-/** Placeholder scenes pinned to the collage, each tilted for a scrapbook feel. */
+/**
+ * Real family photos pinned to the collage (square crops), each tilted for a
+ * scrapbook feel.
+ */
 const COLLAGE_PHOTOS = [
-  { id: "jardin-clos", name: "Le jardin clos", tilt: "rotate-[-6deg]", position: "left-0 top-4 w-[58%]" },
-  { id: "piscines", name: "Les piscines", tilt: "rotate-[4deg]", position: "right-0 top-10 w-[52%]" },
-  { id: "sentiers", name: "Les sentiers", tilt: "rotate-[-2deg]", position: "bottom-0 left-[18%] w-[56%]" },
+  {
+    src: "/scrap-book/gros-toutou-dans-leau.png",
+    name: "gros toutou dans l'eau",
+    tilt: "rotate-[-5deg]",
+    position: "left-0 top-[2%] w-[52%]",
+  },
+  {
+    src: "/scrap-book/bibi-infatigable.png",
+    name: "bibi infatigable",
+    tilt: "rotate-[4deg]",
+    position: "right-0 top-[10%] w-[46%]",
+  },
+  {
+    src: "/scrap-book/Jo-charlie.png",
+    name: "Joséphine et Charlie",
+    tilt: "rotate-[2deg]",
+    position: "bottom-0 left-[24%] w-[50%]",
+  },
 ] as const;
 
 /**
  * « L'esprit de famille »: Joséphine's philosophy on the left, a messy photo
- * collage of placeholder scenes on the right until real photos land.
+ * collage of Joséphine and Charlie's real photos on the right.
  */
 export function AboutSection() {
   return (
@@ -45,20 +63,21 @@ export function AboutSection() {
         <div
           className="relative mx-auto aspect-square w-full max-w-md"
           role="group"
-          aria-label="Photos de la maison et des activités"
+          aria-label="Photos souvenirs de la maison"
         >
-          {COLLAGE_PHOTOS.map(({ id, name, tilt, position }, index) => (
+          {COLLAGE_PHOTOS.map(({ src, name, tilt, position }, index) => (
             <figure
-              key={id}
+              key={src}
               className={`absolute ${position} ${tilt} border-8 border-white shadow-xl transition-transform duration-300 hover:rotate-0`}
               style={{ zIndex: index + 1 }}
             >
-              <div className="relative aspect-[4/3] w-full overflow-hidden bg-cream">
+              <div className="relative aspect-square w-full overflow-hidden bg-cream">
                 <Image
-                  src={`/scenes/${id}.svg`}
-                  alt={`Illustration : ${name}`}
+                  src={src}
+                  alt={`Photo : ${name}`}
                   fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 30vw, 90vw"
+                  className="object-cover"
                   unoptimized
                 />
               </div>

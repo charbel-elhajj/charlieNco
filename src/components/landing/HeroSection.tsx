@@ -1,9 +1,13 @@
 import { BadgeCheck } from "lucide-react";
 import { CharlieMascotStage } from "@/components/mascot/CharlieMascotStage";
 import { Button } from "@/components/ui/Button";
-import { BUSINESS, CAPACITY_NOTE, HEADER_CTA, MASCOT_AVATAR_SRC } from "@/data/site";
+import { BUSINESS, CAPACITY_NOTE, HEADER_CTA } from "@/data/site";
 
-/** First screen: mascot greeting, pun headline, and the two primary CTAs. */
+/**
+ * First screen: pun headline and the two primary CTAs on the left, Charlie's
+ * head floating happily on an organic blob on the right, bone / paw / sparkle
+ * chips bobbing around it.
+ */
 export function HeroSection() {
   return (
     <section aria-labelledby="accueil-titre" className="border-b border-solid border-fur-shade">
@@ -38,10 +42,10 @@ export function HeroSection() {
         </div>
 
         <div className="flex flex-col items-center gap-4 justify-self-center">
-          <CharlieMascotStage src={MASCOT_AVATAR_SRC} />
           <p className="text-sm font-medium text-muted">
             {BUSINESS.mascot}, {BUSINESS.breed} et hôte honoraire de la maison
           </p>
+          <CharlieMascotStage />
         </div>
       </div>
     </section>
