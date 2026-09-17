@@ -1,0 +1,24 @@
+<!-- Placeholder scene: la maison et les coins calme (token colors only, see UI_GUIDELINES.md) -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img">
+  <rect width="400" height="300" fill="#efe6da" />
+  <rect y="200" width="400" height="100" fill="#e4dccf" />
+  <g fill="#fdfbf7" stroke="#e4dccf" stroke-width="4">
+    <rect x="60" y="70" width="120" height="140" rx="10" />
+    <rect x="212" y="90" width="130" height="120" rx="12" />
+  </g>
+  <path d="M52 78 L120 24 L188 78 Z" fill="#e76f51" />
+  <rect x="108" y="140" width="30" height="70" rx="6" fill="#3b6e52" />
+  <rect x="76" y="100" width="30" height="26" rx="4" fill="#f4a261" />
+  <rect x="234" y="112" width="86" height="56" rx="10" fill="#3b6e52" />
+  <path d="M228 120 q6 -34 42 -34 q36 0 42 34" fill="none" stroke="#3b6e52" stroke-width="12" stroke-linecap="round" />
+  <g>
+    <ellipse cx="277" cy="176" rx="60" ry="16" fill="#f4a261" />
+    <ellipse cx="277" cy="170" rx="42" ry="12" fill="#fdf1e4" />
+    <circle cx="277" cy="156" r="16" fill="#ffffff" stroke="#e4dccf" stroke-width="2.5" />
+    <circle cx="266" cy="145" r="7" fill="#efe6da" stroke="#e4dccf" stroke-width="2" />
+    <circle cx="288" cy="145" r="7" fill="#efe6da" stroke="#e4dccf" stroke-width="2" />
+    <circle cx="271" cy="154" r="2.3" fill="#262626" />
+    <circle cx="283" cy="154" r="2.3" fill="#262626" />
+    <ellipse cx="277" cy="161" rx="3" ry="2.2" fill="#262626" />
+  </g>
+</svg>

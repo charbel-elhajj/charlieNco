@@ -1,0 +1,24 @@
+import type { InputHTMLAttributes } from "react";
+
+export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
+  readonly id: string;
+  readonly label: string;
+  readonly hint?: string;
+  readonly className?: string;
+}
+
+const INPUT_CLASS =
+  "h-11 w-full rounded-2xl border border-solid border-fur-shade bg-card px-4 text-sm text-bark placeholder:text-muted/70 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand";
+
+/** Labeled text/number/date input used across the booking funnel. */
+export function TextField({ label, id, hint, className = "", ...rest }: TextFieldProps) {
+  return (
+    <div className={`flex flex-col gap-1.5 ${className}`}>
+      <label htmlFor={id} className="text-sm font-semibold text-bark">
+        {label}
+      </label>
+      <input id={id} className={INPUT_CLASS} {...rest} />
+      {hint ? <p className="text-xs leading-5 text-muted">{hint}</p> : null}
+    </div>
+  );
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img">
+  <title>Charlie (silhouette de la mascotte)</title>
+  <circle cx="60" cy="60" r="60" fill="#F4A261"/>
+  <g fill="#FDFBF7">
+    <circle cx="32" cy="46" r="16"/>
+    <circle cx="88" cy="46" r="16"/>
+    <circle cx="60" cy="40" r="24"/>
+    <circle cx="38" cy="68" r="19"/>
+    <circle cx="82" cy="68" r="19"/>
+    <circle cx="60" cy="80" r="23"/>
+  </g>
+  <circle cx="51" cy="56" r="4.5" fill="#262626"/>
+  <circle cx="69" cy="56" r="4.5" fill="#262626"/>
+  <ellipse cx="60" cy="69" rx="6" ry="4.6" fill="#262626"/>
+  <path d="M60 73q-6 8-12 3" stroke="#262626" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M60 73q6 8 12 3" stroke="#262626" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <path d="M36 96q24 16 48 0" stroke="#3B6E52" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>
