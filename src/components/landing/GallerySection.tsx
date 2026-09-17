@@ -22,27 +22,23 @@ const GALLERY_ICONS: Record<GalleryIconKey, LucideIcon> = {
  * still reads as a hand-sorted photo wall.
  */
 const GALLERY_SCENE_RADIUS: Record<GalleryIconKey, string> = {
-  house: "rounded-tl-3xl rounded-br-3xl rounded-tr-md rounded-bl-md",
-  waves: "rounded-tr-3xl rounded-bl-3xl rounded-tl-md rounded-br-md",
-  armchair: "rounded-tl-3xl rounded-tr-md rounded-br-md rounded-bl-3xl",
-  mountain: "rounded-tr-3xl rounded-tl-md rounded-bl-md rounded-br-3xl",
+  house: "rounded-tl-3xl rounded-tr-md",
+  waves: "rounded-tr-3xl rounded-tl-md",
+  armchair: "rounded-tl-3xl rounded-tr-md",
+  mountain: "rounded-tr-3xl rounded-tl-md",
 };
 
-/** Intrinsic ratio of the placeholder SVG scenes (viewBox 400x300). */
-const SCENE_ASPECT = "aspect-[4/3]";
+/** Intrinsic ratio of the real photos (2816x1536 ≈ 11:6). */
+const SCENE_ASPECT = "aspect-[11/6]";
 
-/**
- * Placeholder illustrated scene until Joséphine's real photos land.
- * Uses unoptimized local SVGs, like the mascot avatar.
- */
 function GalleryScene({ item }: { readonly item: GalleryItem }) {
   return (
     <div
       className={`relative ${SCENE_ASPECT} w-full overflow-hidden bg-brand-soft ${GALLERY_SCENE_RADIUS[item.icon]}`}
     >
       <Image
-        src={`/scenes/${item.id}.svg`}
-        alt={`Illustration : ${item.name}`}
+        src={`/scenes/${item.id}.jpeg`}
+        alt={`Photo : ${item.name}`}
         fill
         sizes="(min-width: 640px) 50vw, 100vw"
         className="object-cover"
@@ -59,7 +55,7 @@ export function GallerySection() {
         eyebrow="Vie à Lachy"
         title="Ce que vivent les pensionnaires entre deux balades"
         titleId="galerie-titre"
-        description="Illustrations provisoires : les vraies photos du jardin, des piscines, des coins calme et des sentiers les remplaceront sans changer la page."
+        description="Le jardin, les piscines, les coins calme et les sentiers : la vraie vie à la maison."
       />
 
       <ul className="mt-10 grid gap-6 sm:grid-cols-2">

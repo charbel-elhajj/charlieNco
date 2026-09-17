@@ -22,7 +22,7 @@ export function SiteHeader() {
           onClick={() => setIsMenuOpen(false)}
         >
           <span className="relative flex size-14 shrink-0 items-center justify-center transition-transform duration-300 hover:scale-110 hover:rotate-[10deg]">
-            <span aria-hidden="true" className={`absolute -inset-1 ${MASCOT_BLOB_CLASS}`} />
+            <span aria-hidden="true" className={`absolute inset-0 ${MASCOT_BLOB_CLASS}`} />
             <Image
               src={MASCOT_HEAD_SRC}
               alt={CHARLIE_AVATAR_ALT}
