@@ -64,7 +64,6 @@ export function CharlieMascotStage() {
       <motion.div
         aria-hidden="true"
         className={BLOB_CLASS}
-        initial={false}
         animate={reduceMotion ? undefined : { scale: [1, 1.04, 1] }}
         transition={{
           duration: BLOB_BREATH_SECONDS,
@@ -76,7 +75,6 @@ export function CharlieMascotStage() {
       {/* Head rocking is animated on a wrapper so the static Image stays plain. */}
       <motion.div
         className="relative z-10 flex w-full justify-center"
-        initial={false}
         animate={
           reduceMotion ? undefined : { rotate: [-HEAD_ROCK_DEGREES, HEAD_ROCK_DEGREES, -HEAD_ROCK_DEGREES] }
         }
@@ -101,7 +99,6 @@ export function CharlieMascotStage() {
           key={key}
           aria-hidden="true"
           className={`${positionClass} ${CHIP_CLASS}`}
-          initial={false}
           animate={reduceMotion ? undefined : { y: [0, -BOB_AMPLITUDE_PX, 0] }}
           transition={{
             duration,
