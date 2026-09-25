@@ -4,8 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
-import { CHARLIE_AVATAR_ALT } from "@/components/mascot/CharlieAvatar";
-import { MASCOT_BLOB_CLASS } from "@/components/mascot/CharlieMascotStage";
+import { CHARLIE_AVATAR_ALT, MASCOT_BLOB_CLASS } from "@/components/mascot/CharlieAvatar";
 import { Button } from "@/components/ui/Button";
 import { BUSINESS, HEADER_CTA, MASCOT_HEAD_SRC, PRIMARY_NAV_LINKS } from "@/data/site";
 

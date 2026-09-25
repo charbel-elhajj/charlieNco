@@ -19,6 +19,10 @@ export interface CharlieAvatarProps {
 
 export const CHARLIE_AVATAR_ALT = "Charlie, le bichon maltais blanc, mascotte de la pension";
 
+/** Organic, asymmetrical amber backdrop shared by the logo, the hero stage and every avatar. */
+export const MASCOT_BLOB_CLASS =
+  "bg-amber-100/70 rounded-[45%_55%_63%_37%_/_41%_44%_56%_59%]";
+
 /** Rendered box per size token (px), kept in sync with the srcset hints below. */
 const SIZE_CLASS: Record<CharlieAvatarSize, string> = {
   sm: "size-12",
@@ -45,16 +49,10 @@ const FACE_CLASS: Record<CharlieAvatarAnimation, string> = {
   loading: "animate-bob opacity-60 grayscale",
 };
 
-const FRAME_CLASS: Record<CharlieAvatarAnimation, string> = {
-  still: "ring-1 ring-fur-shade",
-  hover: "ring-1 ring-fur-shade",
-  always: "ring-1 ring-fur-shade",
-  loading: "animate-pulse ring-1 ring-fur-shade",
-};
-
 /**
- * Mascot placeholder component: one API for the states used across the site
- * (real photo, CSS wiggle, animated loading fallback).
+ * Mascot avatar: Charlie's head on the shared amber blob (the same organic shape
+ * as the header logo and the hero stage), covering the states used across the
+ * site (real photo, CSS wiggle, animated loading fallback).
  * Presentation only, zero business logic.
  */
 export function CharlieAvatar({
@@ -70,24 +68,25 @@ export function CharlieAvatar({
 
   return (
     <div
-      className={`group/charlie relative shrink-0 overflow-hidden rounded-full bg-card shadow-sm ${FRAME_CLASS[animation]} ${SIZE_CLASS[size]} ${className}`}
+      className={`group/charlie relative flex shrink-0 items-center justify-center ${SIZE_CLASS[size]} ${className}`}
       role={isLoading ? "status" : "img"}
       aria-busy={isLoading || undefined}
     >
+      <span aria-hidden="true" className={`absolute inset-0 ${MASCOT_BLOB_CLASS}`} />
       {showStaticImage && src ? (
         <Image
           src={src}
           alt={alt}
           fill
           sizes={SIZE_SOURCE[size]}
-          className={`object-cover ${FACE_CLASS[animation]}`}
+          className={`relative z-10 object-contain drop-shadow-sm select-none ${FACE_CLASS[animation]}`}
           onError={() => setImageFailed(true)}
           unoptimized={Boolean(src?.startsWith("/mascot/"))}
         />
       ) : (
-        <span className={`flex size-full items-center justify-center p-2 ${FACE_CLASS[animation]}`}>
-          <CharlieMascotFace className="size-full" />
-        </span>
+        <CharlieMascotFace
+          className={`relative z-10 size-full p-2 ${FACE_CLASS[animation]}`}
+        />
       )}
 
       {isLoading ? <span className="sr-only">Chargement de la mascotte…</span> : null}

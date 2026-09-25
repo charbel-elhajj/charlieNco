@@ -20,7 +20,7 @@ export const BUSINESS: BusinessProfile = {
   tagline: "La pension canine familiale, à la maison, jamais en cage.",
 };
 
-/** Charlie's cartoon portrait, reused by header, hero and the eligibility funnel. */ export const MASCOT_AVATAR_SRC = "/mascot/charlie-avatar.svg"; /** Charlie's vectorized head avatar, reused by the header and the hero stage. */ export const MASCOT_HEAD_SRC = "/mascot/charlie-head.svg";
+/** Charlie's vectorized head avatar, reused by the header, the hero stage and the eligibility funnel. */ export const MASCOT_HEAD_SRC = "/mascot/charlie-head.svg";
 
 /**
  * Landing anchors plus the Phase 3 qualification funnel (`/eligibilite`).

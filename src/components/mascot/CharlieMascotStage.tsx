@@ -4,7 +4,7 @@ import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import { Bone, PawPrint, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { CHARLIE_AVATAR_ALT } from "@/components/mascot/CharlieAvatar";
+import { CHARLIE_AVATAR_ALT, MASCOT_BLOB_CLASS } from "@/components/mascot/CharlieAvatar";
 import { MASCOT_HEAD_SRC } from "@/data/site";
 
 /** Head-only asset: fixed intrinsic box, fluid sizing handled by IMAGE_CLASS. */
@@ -13,10 +13,7 @@ const MASCOT_HEIGHT_PX = 360;
 
 /** Exact utility list for the mascot image: fluid, centered, above the blob. */
 const IMAGE_CLASS =
-  "relative z-10 w-full max-w-[280px] md:max-w-[320px] mx-auto h-auto object-contain select-none drop-shadow-2xl";
-
-/** Organic, asymmetrical amber backdrop shared by the hero stage and the navbar logo. */
-export const MASCOT_BLOB_CLASS = "bg-amber-100/70 rounded-[45%_55%_63%_37%_/_41%_44%_56%_59%]";
+  "relative z-10 w-full max-w-[280px] mx-auto h-auto object-contain select-none drop-shadow-2xl";
 
 /** Positioned variant used behind the mascot inside the hero stage. */
 const BLOB_CLASS = `absolute inset-0 ${MASCOT_BLOB_CLASS}`;
