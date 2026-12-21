@@ -81,7 +81,11 @@ export function TurnstileWidget({
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   const holderRef = useRef<HTMLDivElement>(null);
   const onTokenRef = useRef(onToken);
-  onTokenRef.current = onToken;
+  // Synchroniser le callback sans réécrire une ref pendant le rendu
+  // (règle react-hooks/refs) : l'effet s'exécute après chaque changement.
+  useEffect(() => {
+    onTokenRef.current = onToken;
+  }, [onToken]);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {

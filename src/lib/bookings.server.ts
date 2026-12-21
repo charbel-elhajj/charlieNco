@@ -1,10 +1,19 @@
 import "server-only";
 
+import "server-only";
+
 import { SERVICES } from "@/data/services";
 import { buildQuote } from "@/lib/quote";
 import type { BookingEmailData } from "@/lib/email";
 import { Prisma } from "@/generated/prisma/client";
-import type { LiveBookingView, LiveDogView, LiveOwnerView } from "@/types";
+import type {
+  DogFormValues,
+  DogListItem,
+  LiveBookingView,
+  LiveDogView,
+  LiveOwnerView,
+  OwnerFormValues,
+} from "@/types";
 
 /**
  * Les dates de séjour sont stockées à MIDI (12:00 UTC) : la clé de jour UTC
@@ -39,6 +48,66 @@ export type BookingRow = Prisma.BookingGetPayload<{
   include: { dog: { include: { client: true } } };
 }>;
 
+/** Row Prisma `dog` avec `client` (fiches internes /admin/dogs). */
+export type DogRow = Prisma.DogGetPayload<{ include: { client: true } }>;
+
+/** Row Prisma `client`. */
+export type ClientRow = Prisma.ClientGetPayload<object>;
+
+/** Coordonnées « famille » sérialisables depuis une ligne Prisma `client`. */
+export function toOwnerView(client: ClientRow): LiveOwnerView {
+  return {
+    name: `${client.firstName} ${client.lastName}`.trim(),
+    email: client.email,
+    phone: client.phone,
+    address: client.address,
+    emergencyName: client.emergencyContactName,
+    emergencyPhone: client.emergencyContactPhone,
+  };
+}
+
+/** Valeurs du formulaire « propriétaire » pré-remplies depuis la base. */
+export function toOwnerFormValues(client: ClientRow): OwnerFormValues {
+  return {
+    firstName: client.firstName,
+    lastName: client.lastName,
+    email: client.email,
+    phone: client.phone,
+    address: client.address,
+    emergencyName: client.emergencyContactName,
+    emergencyPhone: client.emergencyContactPhone,
+  };
+}
+
+/** Valeurs du formulaire « chien » pré-remplies depuis la base. */
+export function toDogFormValues(dog: DogRow): DogFormValues {
+  return {
+    dogName: dog.name,
+    breed: dog.breed,
+    weightKg: String(dog.weightKg),
+    isNeutered: dog.isNeutered ? "yes" : "no",
+    sociabilityNotes: dog.sociabilityNotes ?? "",
+    medicalNotes: dog.medicalNotes ?? "",
+    kennelCoughIso: isoFromUtc(dog.kennelCoughVaccineExpiry),
+    rabiesIso: dog.rabiesVaccineExpiry ? isoFromUtc(dog.rabiesVaccineExpiry) : "",
+    birthIso: dog.birthDate ? isoFromUtc(dog.birthDate) : "",
+  };
+}
+
+/** Ligne `dog` (+ bookings comptés) → carte de la liste /admin/dogs. */
+export function toDogListItem(
+  dog: DogRow & { _count: { bookings: number } },
+): DogListItem {
+  return {
+    id: dog.id,
+    name: dog.name,
+    breed: dog.breed,
+    owner: toOwnerView(dog.client),
+    bookingCount: dog._count.bookings,
+    archived: Boolean(dog.archivedAt),
+  };
+}
+
 /** Conversion Prisma → objet sérialisable pour les composants clients. */
 export function toBookingView(row: BookingRow): LiveBookingView {
   const extras = Array.isArray(row.addons)
@@ -58,14 +127,7 @@ export function toBookingView(row: BookingRow): LiveBookingView {
     kennelCoughIso: isoFromUtc(row.dog.kennelCoughVaccineExpiry),
     rabiesIso: row.dog.rabiesVaccineExpiry ? isoFromUtc(row.dog.rabiesVaccineExpiry) : null,
   };
-  const owner: LiveOwnerView = {
-    name: `${row.dog.client.firstName} ${row.dog.client.lastName}`.trim(),
-    email: row.dog.client.email,
-    phone: row.dog.client.phone,
-    address: row.dog.client.address,
-    emergencyName: row.dog.client.emergencyContactName,
-    emergencyPhone: row.dog.client.emergencyContactPhone,
-  };
+  const owner: LiveOwnerView = toOwnerView(row.dog.client);
   return {
     id: row.id,
     status: row.status,

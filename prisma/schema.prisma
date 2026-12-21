@@ -139,6 +139,9 @@ model Dog {
   medicalNotes           String?
   kennelCoughVaccineExpiry DateTime
   rabiesVaccineExpiry    DateTime?
+  /** Fiche inactive si défini : le chien n'est plus proposé, l'historique reste.
+   *  Un chien archivé n'est jamais supprimé ; la suppression dure exige 0 séjour. */
+  archivedAt             DateTime?
   bookings               Booking[]
   createdAt              DateTime  @default(now())
   updatedAt              DateTime  @updatedAt

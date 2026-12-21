@@ -108,7 +108,7 @@ export function BookingCard({ booking }: BookingCardProps) {
         {kennelState === "expired" || kennelState === "soon" ? (
           <p className="mt-2 flex items-center gap-2 text-xs font-semibold text-terracotta">
             <AlertTriangle className="size-3.5 shrink-0" aria-hidden focusable="false" />
-            Vaccin toux du chenil à renouveler — condition d'admission.
+            Vaccin toux du chenil à renouveler — condition d&apos;admission.
           </p>
         ) : null}
       </section>

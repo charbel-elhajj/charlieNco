@@ -1,4 +1,8 @@
-import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type {
+  InputHTMLAttributes,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from "react";
 
 export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   readonly id: string;
@@ -41,6 +45,33 @@ export function TextAreaField({ label, id, hint, className = "", ...rest }: Text
         {label}
       </label>
       <textarea id={id} rows={3} className={TEXTAREA_CLASS} {...rest} />
+      {hint ? <p className="text-xs leading-5 text-muted">{hint}</p> : null}
+    </div>
+  );
+}
+
+export interface SelectFieldProps extends SelectHTMLAttributes<HTMLSelectElement> {
+  readonly id: string;
+  readonly label: string;
+  readonly hint?: string;
+  readonly className?: string;
+  readonly options: readonly { readonly value: string; readonly label: string }[];
+}
+
+/** Labeled native select (choix d'un client existant dans /admin/dogs/new). */
+export function SelectField({ label, id, hint, className = "", options, ...rest }: SelectFieldProps) {
+  return (
+    <div className={`flex flex-col gap-1.5 ${className}`}>
+      <label htmlFor={id} className="text-sm font-semibold text-bark">
+        {label}
+      </label>
+      <select id={id} className={`${INPUT_CLASS} appearance-none`} {...rest}>
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
       {hint ? <p className="text-xs leading-5 text-muted">{hint}</p> : null}
     </div>
   );

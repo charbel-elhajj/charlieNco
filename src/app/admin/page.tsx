@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
+import { PawPrint, ShieldCheck } from "lucide-react";
 
 import { AdminDashboard } from "@/components/admin/AdminDashboard";
 import { SignOutButton } from "@/components/admin/SignOutButton";
@@ -34,11 +34,14 @@ export default async function AdminPage() {
   ]);
 
   const bookings = bookingRows.map(toBookingView);
-  const dogs = dogRows.map((dog) => ({
-    id: dog.id,
-    name: dog.name,
-    ownerName: `${dog.client.firstName} ${dog.client.lastName}`.trim(),
-  }));
+  // Seuls les chiens actifs restent proposées à la réservation manuelle.
+  const dogs = dogRows
+    .filter((dog) => !dog.archivedAt)
+    .map((dog) => ({
+      id: dog.id,
+      name: dog.name,
+      ownerName: `${dog.client.firstName} ${dog.client.lastName}`.trim(),
+    }));
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="admin-titre">
@@ -61,6 +64,13 @@ export default async function AdminPage() {
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-3">
+          <Link
+            href="/admin/dogs"
+            className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-solid border-brand/25 bg-card px-4 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+          >
+            <PawPrint className="size-4" aria-hidden />
+            Pensionnaires
+          </Link>
           <Link
             href="/admin/security"
             className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-solid border-brand/25 bg-card px-4 text-sm font-semibold text-brand transition-colors hover:border-brand hover:bg-brand-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"

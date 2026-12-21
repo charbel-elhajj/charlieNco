@@ -177,3 +177,44 @@ export interface DayOccupancy {
   readonly count: number;
   readonly capacity: number;
 }
+
+/* -------------------------------------------------------------------------
+   Fiches internes (/admin/dogs) : créneaux de formulaires sérialisables et
+   éléments de liste. Les dates de naissance/vaccins voyagent toujours en
+   « yyyy-mm-dd » et sontreconverties à MIDI UTC côté serveur.
+--------------------------------------------------------------------------- */
+
+/** Valeurs (chaînes) du formulaire chien, pré-remplies ou vides. */
+export interface DogFormValues {
+  readonly dogName: string;
+  readonly breed: string;
+  /** Poids en kg, champ texte (« 12,5 » accepté). */
+  readonly weightKg: string;
+  readonly isNeutered: YesNo;
+  readonly sociabilityNotes: string;
+  readonly medicalNotes: string;
+  readonly kennelCoughIso: string;
+  readonly rabiesIso: string;
+  readonly birthIso: string;
+}
+
+/** Valeurs (chaînes) du formulaire propriétaire/famille. */
+export interface OwnerFormValues {
+  readonly firstName: string;
+  readonly lastName: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly address: string;
+  readonly emergencyName: string;
+  readonly emergencyPhone: string;
+}
+
+/** Élément de la liste /admin/dogs. */
+export interface DogListItem {
+  readonly id: string;
+  readonly name: string;
+  readonly breed: string;
+  readonly owner: LiveOwnerView;
+  readonly bookingCount: number;
+  readonly archived: boolean;
+}
