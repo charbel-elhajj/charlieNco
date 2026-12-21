@@ -61,7 +61,7 @@ export function SiteFooter() {
           <p>
             © {year} {BUSINESS.legalName} — {BUSINESS.founder}, {BUSINESS.city} ({BUSINESS.department}).
           </p>
-          <p>Site vitrine de démonstration : tarifs, dates et avis sont fictifs.</p>
+          <p>Site vitrine de démonstration : tarifs et avis sont des exemples ; les demandes envoyées sont réellement enregistrées.</p>
         </div>
       </div>
     </footer>

@@ -39,7 +39,7 @@ function isProfileComplete(profile: DogProfileForm): boolean {
 /**
  * Interactive admission funnel: profile → temperament → health → verdict.
  * Any « non » disqualifies and routes the owner to a direct email contact;
- * a full « oui » unlocks the mocked booking request form.
+ * a full « oui » unlocks the live booking request form (Server Action).
  */
 export function EligibilityWizard() {
   const [step, setStep] = useState(0);
@@ -90,7 +90,7 @@ export function EligibilityWizard() {
               réception de la demande. Décrivez votre séjour idéal ci-dessous, le prix s&apos;affiche en
               direct.
             </p>
-            <BookingRequestForm dogName={profile.dogName.trim()} />
+            <BookingRequestForm profile={profile} />
           </div>
         ) : (
           <div className="rounded-3xl bg-card p-6 ring-1 ring-fur-shade">

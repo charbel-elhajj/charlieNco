@@ -1,11 +1,11 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { WEEKDAY_LABELS, countBookedOn, type CalendarDay } from "@/lib/capacity";
 import { formatLongFrDate } from "@/lib/format";
-import type { AdminBooking } from "@/types";
+import type { StayRange } from "@/types";
 
 export interface CapacityCalendarProps {
   readonly weeks: readonly (readonly CalendarDay[])[];
-  readonly bookings: readonly AdminBooking[];
+  readonly bookings: readonly StayRange[];
   readonly maxDogsPerDay: number;
   readonly monthLabel: string;
   readonly year: number;

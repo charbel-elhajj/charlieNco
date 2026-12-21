@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   description: `Quatre questions avant la réservation : profil, tempérament, santé. ${CAPACITY_NOTE}`,
 };
 
-/** Qualification funnel page: quiz + (if eligible) the mocked booking form. */
+/** Qualification funnel page: quiz + (if eligible) the live booking form. */
 export default function EligibilitePage() {
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6" aria-labelledby="admission-titre">

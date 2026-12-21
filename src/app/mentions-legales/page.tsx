@@ -50,7 +50,7 @@ export default function MentionsLegalesPage() {
         <div>
           <dt className="font-semibold text-brand">Contenu de démonstration</dt>
           <dd>
-            Tarifs, dates, avis et fiches pensionnaires affichés sont fictifs et servent uniquement à la démo.
+            Tarifs et avis affichés sont des exemples de démonstration ; les demandes envoyées sont de vraies réservations enregistrées pour la pension.
           </dd>
         </div>
       </dl>

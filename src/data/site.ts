@@ -41,7 +41,7 @@ export const LEGAL_NAV_LINKS: readonly NavLink[] = [
  * but listed in the footer sitemap so reviewers can find the mockup.
  */
 export const INTERNAL_NAV_LINKS: readonly NavLink[] = [
-  { label: "Espace interne (démo)", href: "/admin" },
+  { label: "Espace interne", href: "/admin" },
 ];
 
 export const HEADER_CTA = {

@@ -1,79 +1,96 @@
-import type { AdminBooking } from "@/types";
+import { BUSINESS } from "@/data/site";
+import type { StayRange } from "@/types";
 
-/**
- * Capacity math for the admin calendar. Pure helpers only: the dashboard
- * component just maps the results onto buttons and dots.
- */
+/** Capacité stricte de la maison (source de vérité unique : `BUSINESS`). */
+export const MAX_DAILY_CAPACITY = BUSINESS.maxDogsPerDay;
 
-/** Monday-first weekday short labels for the calendar header row. */
-export const WEEKDAY_LABELS = ["L", "M", "M", "J", "V", "S", "D"] as const;
+/** French weekday labels, Monday-first, matching the calendar grid. */
+export const WEEKDAY_LABELS = [
+  "lundi",
+  "mardi",
+  "mercredi",
+  "jeudi",
+  "vendredi",
+  "samedi",
+  "dimanche",
+] as const;
 
-/** One calendar cell: always rendered, inactive when outside the shown month. */
+/** A single calendar cell: the day plus enough metadata to style it. */
 export interface CalendarDay {
+  /** ISO date key, « yyyy-mm-dd ». */
   readonly iso: string;
   readonly dayNumber: number;
+  /** False for the padding days inherited from the previous/next month. */
   readonly inMonth: boolean;
 }
 
-/** Local midnight Date from an ISO « yyyy-mm-dd » value. */
-export function fromIsoDate(iso: string): Date {
-  return new Date(`${iso}T00:00:00`);
-}
-
-/** Local Date -> ISO « yyyy-mm-dd » (locale-safe, lexicographically comparable). */
 export function toIsoDate(date: Date): string {
-  const year = date.getFullYear();
+  const year = String(date.getFullYear()).padStart(4, "0");
   const month = String(date.getMonth() + 1).padStart(2, "0");
   const day = String(date.getDate()).padStart(2, "0");
   return `${year}-${month}-${day}`;
 }
 
-/** A dog counts as present on every day between start and end, inclusive. */
-export function isBookedOn(booking: AdminBooking, iso: string): boolean {
-  return booking.startIso <= iso && iso <= booking.endIso;
+export function fromIsoDate(iso: string): Date {
+  const [year, month, day] = iso.split("-").map(Number);
+  return new Date(year as number, (month as number) - 1, day as number);
 }
 
-/** How many of the maximum dogs are booked on a given ISO day. */
-export function countBookedOn(
-  bookings: readonly AdminBooking[],
-  iso: string,
-): number {
-  return bookings.filter((booking) => isBookedOn(booking, iso)).length;
-}
-
-/** Stays overlapping month `month` (1-12) of `year`, for the side panel. */
-export function bookingsInMonth(
-  bookings: readonly AdminBooking[],
-  year: number,
-  month: number,
-): AdminBooking[] {
-  const prefix = `${year}-${String(month).padStart(2, "0")}`;
-  return bookings.filter((booking) => {
-    const startPrefix = booking.startIso.slice(0, 7);
-    const endPrefix = booking.endIso.slice(0, 7);
-    return startPrefix === prefix || endPrefix === prefix || (startPrefix < prefix && endPrefix > prefix);
-  });
-}
-
-/** Six weeks (42 cells) covering the month, Monday-first, for a stable grid. */
+/**
+ * Build the full week grid (complete weeks, Monday-first) covering a month.
+ * Days before/after the month are included but flagged via `inMonth`.
+ */
 export function buildMonthWeeks(year: number, month: number): CalendarDay[][] {
   const firstOfMonth = new Date(year, month - 1, 1);
-  const leadingBlanks = (firstOfMonth.getDay() + 6) % 7; // Monday = 0.
-  const cursor = new Date(firstOfMonth);
-  cursor.setDate(cursor.getDate() - leadingBlanks);
+  const gridStart = new Date(firstOfMonth);
+  gridStart.setDate(1 - ((firstOfMonth.getDay() + 6) % 7)); // back to Monday
 
   const weeks: CalendarDay[][] = [];
-  for (let week = 0; week < 6; week += 1) {
-    const days: CalendarDay[] = [];
+  const cursor = new Date(gridStart);
+
+  // Arrêt dès que le mois est entièrement couvert (jamais de semaine vide).
+  while (cursor < firstOfMonth || cursor.getMonth() === month - 1 || weeks.length === 0) {
+    const week: CalendarDay[] = [];
     for (let day = 0; day < 7; day += 1) {
-      days.push({
+      week.push({
         iso: toIsoDate(cursor),
         dayNumber: cursor.getDate(),
         inMonth: cursor.getMonth() === month - 1,
       });
       cursor.setDate(cursor.getDate() + 1);
     }
-    weeks.push(days);
+    weeks.push(week);
+    if (cursor.getMonth() !== month - 1) break;
+    if (weeks.length >= 6) break;
   }
+
   return weeks;
+}
+
+/** A stay occupies « iso » because both bound dates are inclusive. */
+export function isBookedOn(booking: StayRange, iso: string): boolean {
+  return booking.startIso <= iso && iso <= booking.endIso;
+}
+
+/** How many stays occupy a given day (inclusive range). */
+export function countBookedOn(
+  bookings: readonly StayRange[],
+  iso: string,
+): number {
+  let count = 0;
+  for (const booking of bookings) {
+    if (isBookedOn(booking, iso)) count += 1;
+  }
+  return count;
+}
+
+/** Pure filter helper: every stay overlapping the [startIso, endIso] range. */
+export function staysInRange<T extends StayRange>(
+  bookings: readonly T[],
+  startIso: string,
+  endIso: string,
+): T[] {
+  return bookings.filter(
+    (booking) => booking.startIso <= endIso && booking.endIso >= startIso,
+  );
 }

@@ -1,4 +1,4 @@
-import type { InputHTMLAttributes } from "react";
+import type { InputHTMLAttributes, TextareaHTMLAttributes } from "react";
 
 export interface TextFieldProps extends InputHTMLAttributes<HTMLInputElement> {
   readonly id: string;
@@ -18,6 +18,29 @@ export function TextField({ label, id, hint, className = "", ...rest }: TextFiel
         {label}
       </label>
       <input id={id} className={INPUT_CLASS} {...rest} />
+      {hint ? <p className="text-xs leading-5 text-muted">{hint}</p> : null}
+    </div>
+  );
+}
+
+export interface TextAreaFieldProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
+  readonly id: string;
+  readonly label: string;
+  readonly hint?: string;
+  readonly className?: string;
+}
+
+const TEXTAREA_CLASS =
+  "w-full rounded-2xl border border-solid border-fur-shade bg-card p-4 text-sm leading-6 text-bark placeholder:text-muted/70 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-brand resize-y";
+
+/** Labeled multiline input (notes libres du formulaire de réservation). */
+export function TextAreaField({ label, id, hint, className = "", ...rest }: TextAreaFieldProps) {
+  return (
+    <div className={`flex flex-col gap-1.5 ${className}`}>
+      <label htmlFor={id} className="text-sm font-semibold text-bark">
+        {label}
+      </label>
+      <textarea id={id} rows={3} className={TEXTAREA_CLASS} {...rest} />
       {hint ? <p className="text-xs leading-5 text-muted">{hint}</p> : null}
     </div>
   );

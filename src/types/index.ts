@@ -93,7 +93,6 @@ export interface EligibilityQuestion {
 
 export type EligibilityAnswers = Partial<Record<EligibilityQuestionId, YesNo>>;
 
-
 /** A quoted review shown in the « Avis des familles » section. */
 export interface Testimonial {
   readonly id: string;
@@ -104,7 +103,7 @@ export interface Testimonial {
   readonly quote: string;
 }
 
-/** Literal union so a missing icon mapping is a compile error, not a blank page. */
+/** Literal union so a missing icon mapping is a compile error, not a blank line. */
 export type GalleryIconKey = "house" | "waves" | "armchair" | "mountain";
 
 /** A place of the daily life at Lachy, shown in the « Vie à Lachy » gallery. */
@@ -117,64 +116,64 @@ export interface GalleryItem {
 }
 
 /* -------------------------------------------------------------------------
-   Phase 4 — internal admin dashboard (mock). Shapes mirror a future Prisma
-   schema / API payload so the UI never needs a rewrite when wired up.
+   Phase 5 — live data. Shapes mirror the Prisma rows (see prisma/schema.prisma)
+   and are the ONLY booking/dog/owner types used by /admin and the public form.
 --------------------------------------------------------------------------- */
 
-export type DogSex = "mâle" | "femelle";
+/** Statut d'une réservation, miroir de l'enum Prisma `BookingStatus`. */
+export type BookingStatus = "PENDING" | "CONFIRMED" | "REJECTED" | "CANCELLED";
 
-/** One up-to-date vaccination shown on the « fiche pensionnaire ». */
-export interface VaccinationRecord {
-  readonly label: string;
-  /** Validity limit shown to Joséphine; admission requires all current. */
-  readonly validUntilIso: string;
-}
-
-/** Feeding habits and dietary restrictions of one boarder. */
-export interface DogDiet {
-  readonly food: string;
-  readonly portions: string;
-  readonly allergies: string;
-  readonly notes: string;
-}
-
-/** Everything the household needs to know about one dog in care. */
-export interface DogRecord {
-  readonly name: string;
-  readonly breed: string;
-  readonly sex: DogSex;
-  readonly ageLabel: string;
-  readonly weightKg: number;
-  readonly neutered: boolean;
-  readonly vaccinations: readonly VaccinationRecord[];
-  /** Human-readable last treatment summary (puces, tiques, vers). */
-  readonly parasiteTreatment: string;
-  readonly diet: DogDiet;
-  /** Habits at home: sleep, loneliness, group life… */
-  readonly habits: string;
-  readonly medications: string;
-}
-
-/** The paying owner, mocked. */
-export interface OwnerRecord {
-  readonly name: string;
-  readonly email: string;
-  readonly city: string;
-}
-
-/** A confirmed stay on the admin calendar; also the invoice source. */
-export interface AdminBooking {
-  readonly id: string;
-  readonly invoiceNumber: string;
-  /** Inclusive stay dates, ISO « yyyy-mm-dd » (lexicographic compare is safe). */
+/** Plage de dates inclusives (« yyyy-mm-dd »), base des helpers de capacité. */
+export interface StayRange {
   readonly startIso: string;
   readonly endIso: string;
-  /** Formula rented for the whole stay (exclusive, like the booking form). */
-  readonly stayServiceId: string;
-  readonly extraServiceIds: readonly string[];
-  readonly dog: DogRecord;
-  readonly owner: OwnerRecord;
 }
 
-/** Which internal preview modal is open above the dashboard. */
-export type AdminModalView = "fiche" | "facture";
+/** Vue « pensionnaire » sérialisable pour la fiche interne. */
+export interface LiveDogView {
+  readonly id: string;
+  readonly name: string;
+  readonly breed: string;
+  readonly weightKg: number;
+  /** Ex. « 3 ans » — null si la date de naissance est inconnue. */
+  readonly ageLabel: string | null;
+  readonly isNeutered: boolean;
+  readonly sociabilityNotes: string;
+  readonly medicalNotes: string;
+  /** Validité du vaccin toux du chenil (« yyyy-mm-dd », inclusif). */
+  readonly kennelCoughIso: string;
+  readonly rabiesIso: string | null;
+}
+
+/** Vue « famille » sérialisable (coordonnées + contact d'urgence). */
+export interface LiveOwnerView {
+  readonly name: string;
+  readonly email: string;
+  readonly phone: string;
+  readonly address: string;
+  readonly emergencyName: string;
+  readonly emergencyPhone: string;
+}
+
+/** Réservation réelle chargée depuis PostgreSQL pour le composant client. */
+export interface LiveBookingView extends StayRange {
+  readonly id: string;
+  readonly status: BookingStatus;
+  readonly stayServiceId: string;
+  /** Nom lisible de la formule (résolu côté serveur depuis SERVICES). */
+  readonly stayLabel: string;
+  readonly extraServiceIds: readonly string[];
+  /** Total calculé côté serveur à l'écriture, en centimes. */
+  readonly totalPriceCents: number;
+  readonly notes: string;
+  readonly dog: LiveDogView;
+  readonly owner: LiveOwnerView;
+}
+
+/** Chiens + séjours confirmés pour un jour donné (panneau « du jour »). */
+export interface DayOccupancy {
+  readonly iso: string;
+  readonly bookings: readonly LiveBookingView[];
+  readonly count: number;
+  readonly capacity: number;
+}

@@ -1,0 +1,168 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Generator/ datasource are wired to Prisma 7 config (prisma7.config.ts);
+// the datasource URL comes from prisma7.config.ts (DATABASE_URL_UNPOOLED ?? DATABASE_URL).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ---------------------------------------------------------------------------
+// Better Auth (generated via `npx @better-auth/cli generate --config src/lib/auth.ts`)
+// ---------------------------------------------------------------------------
+
+model User {
+  id                String    @id
+  name              String
+  email             String    @unique
+  emailVerified     Boolean   @default(false)
+  image             String?
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  twoFactorEnabled  Boolean?  @default(false)
+  role              String?
+  banned            Boolean?  @default(false)
+  banReason         String?
+  banExpires        DateTime?
+  sessions          Session[]
+  accounts          Account[]
+  twofactors        TwoFactor[]
+
+  @@map("user")
+}
+
+model Session {
+  id           String   @id
+  expiresAt    DateTime
+  token        String   @unique
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  ipAddress    String?
+  userAgent    String?
+  userId       String
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  impersonatedBy String?
+
+  @@index([userId])
+  @@map("session")
+}
+
+model Account {
+  id                    String   @id
+  accountId             String
+  providerId            String
+  userId                String
+  user                  User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  accessToken           String?
+  refreshToken          String?
+  idToken               String?
+  accessTokenExpiresAt  DateTime?
+  refreshTokenExpiresAt DateTime?
+  scope                 String?
+  password              String?
+  createdAt             DateTime @default(now())
+  updatedAt             DateTime @updatedAt
+
+  @@index([userId])
+  @@map("account")
+}
+
+model Verification {
+  id         String   @id
+  identifier String
+  value      String
+  expiresAt  DateTime
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([identifier])
+  @@map("verification")
+}
+
+model TwoFactor {
+  id                     String   @id
+  secret                 String   @unique
+  backupCodes            String
+  userId                 String
+  user                   User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  verified               Boolean? @default(true)
+  failedVerificationCount Int?    @default(0)
+  lockedUntil            DateTime?
+
+  @@index([userId])
+  @@map("twoFactor")
+}
+
+// ---------------------------------------------------------------------------
+// Métier : pension canine familiale (capacité strictement limitée à 4 chiens)
+// ---------------------------------------------------------------------------
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  REJECTED
+  CANCELLED
+}
+
+model Client {
+  id                   String    @id @default(cuid())
+  firstName            String
+  lastName             String
+  email                String    @unique
+  phone                String
+  address              String
+  emergencyContactName String
+  emergencyContactPhone String
+  dogs                 Dog[]
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+
+  @@map("client")
+}
+
+model Dog {
+  id                     String    @id @default(cuid())
+  clientId               String
+  client                 Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  name                   String
+  breed                  String
+  weightKg               Float
+  birthDate              DateTime?
+  isNeutered             Boolean
+  sociabilityNotes       String?
+  medicalNotes           String?
+  kennelCoughVaccineExpiry DateTime
+  rabiesVaccineExpiry    DateTime?
+  bookings               Booking[]
+  createdAt              DateTime  @default(now())
+  updatedAt              DateTime  @updatedAt
+
+  @@index([clientId])
+  @@map("dog")
+}
+
+model Booking {
+  id              String        @id @default(cuid())
+  dogId           String
+  dog             Dog           @relation(fields: [dogId], references: [id], onDelete: Cascade)
+  startDate       DateTime
+  endDate         DateTime
+  status          BookingStatus @default(PENDING)
+  /** Formule de séjour facturée (id de src/data/services.ts, ex. « pension-complete »). */
+  serviceId       String
+  /** Options à la carte réservées (ids de services.ts, ex. ["bain", "coussinets"]). */
+  addons          Json?
+  totalPriceCents Int
+  notes           String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  @@index([status, startDate, endDate])
+  @@map("booking")
+}
