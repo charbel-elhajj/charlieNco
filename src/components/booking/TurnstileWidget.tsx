@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 /** Mode explicite : c'est nous qui render(), jamais le script automatiquement. */
 const SCRIPT_SRC =
-  "https://challenges.cloudflare.com/turnstile/turnstile/v0/api.js?render=explicit";
+  "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
 
 interface TurnstileRenderOptions {
   sitekey: string;
