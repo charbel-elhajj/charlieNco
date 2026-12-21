@@ -64,6 +64,7 @@ export function BookingRequestForm({ profile }: BookingRequestFormProps) {
   const [kennelCoughIso, setKennelCoughIso] = useState("");
   const [rabiesIso, setRabiesIso] = useState("");
   const [turnstileToken, setTurnstileToken] = useState("");
+  const [captchaKey, setCaptchaKey] = useState(0);
   const [feedback, setFeedback] = useState<ActionFeedback | null>(null);
   const [isPending, startTransition] = useTransition();
 
@@ -90,6 +91,13 @@ export function BookingRequestForm({ profile }: BookingRequestFormProps) {
     emergencyIsValid &&
     vaccinesAreValid &&
     captchaIsReady;
+
+  // Le jeton Turnstile est à usage unique : après un échec d'envoi (capacité
+  // pleine, validation serveur…), on remonte un widget neuf via un nouveau clé.
+  function resetCaptcha() {
+    setTurnstileToken("");
+    setCaptchaKey((key) => key + 1);
+  }
 
   const dogName = profile.dogName.trim();
   const selectedStay = SERVICES.find((item) => item.id === stayId);
@@ -152,6 +160,7 @@ export function BookingRequestForm({ profile }: BookingRequestFormProps) {
             extraIds: [...extraIds],
             turnstileToken: turnstileToken || undefined,
           });
+          if (!result.ok) resetCaptcha();
           setFeedback(result);
         });
       }}
@@ -269,7 +278,9 @@ export function BookingRequestForm({ profile }: BookingRequestFormProps) {
         values={extraIds}
         onToggle={(id) =>
           setExtraIds((prev) =>
-            prev.includes(id) ? prev.filter((extra) => extra !== id) : [...prev, id],
+            prev.includes(id)
+              ? prev.filter((extra) => extra !== id)
+              : [...prev, id],
           )
         }
         options={EXTRA_OPTIONS}
@@ -298,7 +309,10 @@ export function BookingRequestForm({ profile }: BookingRequestFormProps) {
         onChange={(event) => setMedicalNotes(event.target.value)}
       />
 
-      <div className="rounded-3xl bg-card p-5 ring-1 ring-fur-shade" aria-live="polite">
+      <div
+        className="rounded-3xl bg-card p-5 ring-1 ring-fur-shade"
+        aria-live="polite"
+      >
         <p className="flex items-center gap-2 text-sm font-semibold text-brand">
           <Calculator className="size-4" aria-hidden focusable="false" />
           Estimation en direct
@@ -331,7 +345,16 @@ export function BookingRequestForm({ profile }: BookingRequestFormProps) {
         )}
       </div>
 
-      {turnstileSiteKey ? <TurnstileWidget onToken={setTurnstileToken} /> : null}
+      {turnstileSiteKey ? (
+        <TurnstileWidget
+          key={captchaKey}
+          onToken={(token) => {
+            // Jeton vide = expiré/effacé : resetCaptcha remonte un défi neuf.
+            if (token.length > 0) setTurnstileToken(token);
+            else resetCaptcha();
+          }}
+        />
+      ) : null}
 
       {feedback && !feedback.ok ? (
         <p role="alert" className="text-sm font-medium text-terracotta">
@@ -342,7 +365,11 @@ export function BookingRequestForm({ profile }: BookingRequestFormProps) {
       <Button type="submit" size="lg" disabled={!canSubmit || isPending}>
         {isPending ? (
           <>
-            <LoaderCircle className="size-4 animate-spin" aria-hidden focusable="false" />
+            <LoaderCircle
+              className="size-4 animate-spin"
+              aria-hidden
+              focusable="false"
+            />
             Envoi en cours…
           </>
         ) : (
