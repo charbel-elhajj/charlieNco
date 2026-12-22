@@ -6,14 +6,14 @@ import type { BusinessProfile, NavLink } from "@/types";
  * supplied by Joséphine (or a future CMS/API layer) without touching the UI.
  */
 export const BUSINESS: BusinessProfile = {
-  legalName: "Charlie et Compagnie",
+  legalName: "L'Écho des Coussinets",
   founder: "Joséphine",
   mascot: "Charlie",
   breed: "bichon maltais",
   city: "Lachy",
   department: "Marne (51)",
   maxDogsPerDay: 4,
-  email: "contact@charlie-et-compagnie.fr", // À confirmer
+  email: "contact@lechodescoussinets.fr", // À confirmer
   phone: "03 00 00 00 00", // À confirmer
   siret: "000 000 000 00000", // À confirmer
   vatNumber: "FR 00 000000000", // À confirmer

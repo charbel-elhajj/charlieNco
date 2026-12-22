@@ -26,7 +26,7 @@ export interface BookingEmailData {
   readonly notes?: string | null;
 }
 
-const BRAND_GREEN = "#3b6e52";
+const BRAND_GREEN = "#4d5620";
 const BRAND_TEXT = "#262626";
 const BRAND_MUTED = "#6b7280";
 
