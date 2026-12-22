@@ -4,9 +4,9 @@ import { Button } from "@/components/ui/Button";
 import { BUSINESS, CAPACITY_NOTE, HEADER_CTA } from "@/data/site";
 
 /**
- * First screen: pun headline and the two primary CTAs on the left, Charlie's
- * head floating happily on an organic blob on the right, bone / paw / sparkle
- * chips bobbing around it.
+ * First screen: pun headline and the two primary CTAs on the left, the full
+ * official logo badge floating on an organic blob on the right, bone / paw /
+ * sparkle chips bobbing around it.
  */
 export function HeroSection() {
   return (

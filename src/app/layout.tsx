@@ -9,6 +9,9 @@ const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  // Placeholder domain (same “à confirmer” value as BUSINESS.email) — required so
+  // opengraph-image.png resolves to an absolute URL.
+  metadataBase: new URL("https://charlie-et-compagnie.fr"),
   title: `${BUSINESS.legalName} — pension canine familiale à ${BUSINESS.city}`,
   description: `${BUSINESS.tagline} Pension de jour, nuitée et promenades en meute à ${BUSINESS.city} (${BUSINESS.department}), dans la limite de ${BUSINESS.maxDogsPerDay} chiens.`,
 };

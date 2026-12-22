@@ -4,10 +4,10 @@ import Image from "next/image";
 import type { LucideIcon } from "lucide-react";
 import { Bone, PawPrint, Sparkles } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
-import { CHARLIE_AVATAR_ALT, MASCOT_BLOB_CLASS } from "@/components/mascot/CharlieAvatar";
-import { MASCOT_HEAD_SRC } from "@/data/site";
+import { MASCOT_BLOB_CLASS } from "@/components/mascot/CharlieAvatar";
+import { BRAND_LOGO_ALT, BRAND_LOGO_SRC } from "@/data/site";
 
-/** Head-only asset: fixed intrinsic box, fluid sizing handled by IMAGE_CLASS. */
+/** Full official logo badge: square intrinsic box, fluid sizing handled by IMAGE_CLASS. */
 const MASCOT_WIDTH_PX = 360;
 const MASCOT_HEIGHT_PX = 360;
 
@@ -49,9 +49,11 @@ const FLOATING_ICONS: readonly FloatingIcon[] = [
 ];
 
 /**
- * Hero mascot stage: Charlie's head floating happily on an organic breathing
+ * Hero stage: the full official logo badge floating on an organic breathing
  * blob, rocking gently on its own, with three icon chips bobbing on
- * independent yoyo loops. Purely presentational.
+ * independent yoyo loops. The curved lettering stays legible at this size,
+ * so we show the real logo instead of the compact emblem. Purely
+ * presentational.
  */
 export function CharlieMascotStage() {
   const reduceMotion = useReducedMotion();
@@ -82,8 +84,8 @@ export function CharlieMascotStage() {
         }}
       >
         <Image
-          src={MASCOT_HEAD_SRC}
-          alt={CHARLIE_AVATAR_ALT}
+          src={BRAND_LOGO_SRC}
+          alt={BRAND_LOGO_ALT}
           width={MASCOT_WIDTH_PX}
           height={MASCOT_HEIGHT_PX}
           priority

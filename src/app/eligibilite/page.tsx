@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { EligibilityWizard } from "@/components/booking/EligibilityWizard";
 import { CharlieAvatar } from "@/components/mascot/CharlieAvatar";
-import { BUSINESS, CAPACITY_NOTE, MASCOT_HEAD_SRC } from "@/data/site";
+import { BUSINESS, CAPACITY_NOTE, MASCOT_EMBLEM_SRC } from "@/data/site";
 
 export const metadata: Metadata = {
   title: `Admission — ${BUSINESS.legalName}`,
@@ -13,7 +13,7 @@ export default function EligibilitePage() {
   return (
     <section className="mx-auto w-full max-w-3xl px-4 py-16 sm:px-6" aria-labelledby="admission-titre">
       <div className="flex items-center gap-4">
-        <CharlieAvatar src={MASCOT_HEAD_SRC} size="md" animation="hover" />
+        <CharlieAvatar src={MASCOT_EMBLEM_SRC} size="md" animation="hover" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-terracotta">
             Admission — {CAPACITY_NOTE}

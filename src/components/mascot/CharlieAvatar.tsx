@@ -2,24 +2,23 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { CharlieMascotFace } from "@/components/mascot/CharlieMascotFace";
 
 export type CharlieAvatarAnimation = "still" | "hover" | "always" | "loading";
-
 export type CharlieAvatarSize = "sm" | "md" | "lg" | "xl" | "2xl";
 
 export interface CharlieAvatarProps {
-  /** Static image (local asset or remote URL). Falls back to the inline cartoon. */
-  readonly src?: string;
+  /** Hand-drawn Charlie emblem (local /mascot asset). */
+  readonly src: string;
   readonly alt?: string;
   readonly size?: CharlieAvatarSize;
   readonly animation?: CharlieAvatarAnimation;
   readonly className?: string;
 }
 
-export const CHARLIE_AVATAR_ALT = "Charlie, le bichon maltais blanc, mascotte de la pension";
+export const CHARLIE_AVATAR_ALT =
+  "Charlie, le bichon maltais blanc, mascotte de la pension";
 
-/** Organic, asymmetrical amber backdrop shared by the logo, the hero stage and every avatar. */
+/** Organic, asymmetrical amber backdrop shared by the hero stage and every avatar. */
 export const MASCOT_BLOB_CLASS =
   "bg-amber-100/70 rounded-[45%_55%_63%_37%_/_41%_44%_56%_59%]";
 
@@ -41,7 +40,7 @@ const SIZE_SOURCE: Record<CharlieAvatarSize, string> = {
   "2xl": "256px",
 };
 
-/** Mascot motion: static cartoon, wiggle on hover, wiggle always, or bobbing skeleton. */
+/** Mascot motion: static emblem, wiggle on hover, wiggle always, or bobbing skeleton. */
 const FACE_CLASS: Record<CharlieAvatarAnimation, string> = {
   still: "",
   hover: "group-hover/charlie:animate-wiggle motion-safe:transition-transform",
@@ -50,10 +49,11 @@ const FACE_CLASS: Record<CharlieAvatarAnimation, string> = {
 };
 
 /**
- * Mascot avatar: Charlie's head on the shared amber blob (the same organic shape
- * as the header logo and the hero stage), covering the states used across the
- * site (real photo, CSS wiggle, animated loading fallback).
- * Presentation only, zero business logic.
+ * Mascot avatar: the hand-drawn Charlie emblem on the shared amber blob,
+ * covering the states used across the site (CSS wiggle, animated loading
+ * state). The old inline SVG cartoon was retired: the regenerated hand-drawn
+ * emblem (Flux 3, same linework as the official logo) renders crisper at
+ * every size via next/image. Presentation only, zero business logic.
  */
 export function CharlieAvatar({
   src,
@@ -64,7 +64,7 @@ export function CharlieAvatar({
 }: CharlieAvatarProps) {
   const [imageFailed, setImageFailed] = useState(false);
   const isLoading = animation === "loading";
-  const showStaticImage = Boolean(src) && !imageFailed;
+  const showStaticImage = !imageFailed;
 
   return (
     <div
@@ -73,7 +73,7 @@ export function CharlieAvatar({
       aria-busy={isLoading || undefined}
     >
       <span aria-hidden="true" className={`absolute inset-0 ${MASCOT_BLOB_CLASS}`} />
-      {showStaticImage && src ? (
+      {showStaticImage ? (
         <Image
           src={src}
           alt={alt}
@@ -81,16 +81,15 @@ export function CharlieAvatar({
           sizes={SIZE_SOURCE[size]}
           className={`relative z-10 object-contain drop-shadow-sm select-none ${FACE_CLASS[animation]}`}
           onError={() => setImageFailed(true)}
-          unoptimized={Boolean(src?.startsWith("/mascot/"))}
+          unoptimized={src.startsWith("/mascot/")}
         />
-      ) : (
-        <CharlieMascotFace
-          className={`relative z-10 size-full p-2 ${FACE_CLASS[animation]}`}
-        />
-      )}
-
-      {isLoading ? <span className="sr-only">Chargement de la mascotte…</span> : null}
-      {!isLoading && !showStaticImage ? <span className="sr-only">{alt}</span> : null}
+      ) : null}
+      {isLoading ? (
+        <span className="sr-only">Chargement de la mascotte…</span>
+      ) : null}
+      {!isLoading && !showStaticImage ? (
+        <span className="sr-only">{alt}</span>
+      ) : null}
     </div>
   );
 }

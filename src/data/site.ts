@@ -20,7 +20,17 @@ export const BUSINESS: BusinessProfile = {
   tagline: "La pension canine familiale, à la maison, jamais en cage.",
 };
 
-/** Charlie's vectorized head avatar, reused by the header, the hero stage and the eligibility funnel. */ export const MASCOT_HEAD_SRC = "/mascot/charlie-head.svg";
+/**
+ * Joséphine's official logo (transparent PNG, 1254×1254) — single source of
+ * truth for the brand mark. Used full-size where the curved lettering stays
+ * legible (hero stage).
+ */
+export const BRAND_LOGO_SRC = "/mascot/extended-logo.png";
+/** Alt text for the full logo badge (the text lives inside the image). */
+export const BRAND_LOGO_ALT =
+  "Logo « L'Écho des Coussinets » : badge rond dessiné à la main, chien blanc et botanique, pension canine familiale.";
+/** Hand-drawn head-only Charlie emblem (transparent PNG) for the small avatars: header logo and eligibility funnel. */
+export const MASCOT_EMBLEM_SRC = "/mascot/charlie-head.png";
 
 /**
  * Landing anchors plus the Phase 3 qualification funnel (`/eligibilite`).

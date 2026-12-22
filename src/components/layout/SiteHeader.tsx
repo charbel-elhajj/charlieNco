@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { CHARLIE_AVATAR_ALT, MASCOT_BLOB_CLASS } from "@/components/mascot/CharlieAvatar";
 import { Button } from "@/components/ui/Button";
-import { BUSINESS, HEADER_CTA, MASCOT_HEAD_SRC, PRIMARY_NAV_LINKS } from "@/data/site";
+import { BUSINESS, HEADER_CTA, MASCOT_EMBLEM_SRC, PRIMARY_NAV_LINKS } from "@/data/site";
 
 export function SiteHeader() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -23,7 +23,7 @@ export function SiteHeader() {
           <span className="relative flex size-14 shrink-0 items-center justify-center transition-transform duration-300 hover:scale-110 hover:rotate-[10deg]">
             <span aria-hidden="true" className={`absolute inset-0 ${MASCOT_BLOB_CLASS}`} />
             <Image
-              src={MASCOT_HEAD_SRC}
+              src={MASCOT_EMBLEM_SRC}
               alt={CHARLIE_AVATAR_ALT}
               width={56}
               height={56}
