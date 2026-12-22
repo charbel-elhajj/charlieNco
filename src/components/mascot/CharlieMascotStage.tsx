@@ -11,9 +11,10 @@ import { BRAND_LOGO_ALT, BRAND_LOGO_SRC } from "@/data/site";
 const MASCOT_WIDTH_PX = 360;
 const MASCOT_HEIGHT_PX = 360;
 
-/** Exact utility list for the mascot image: fluid, centered, above the blob. */
+/** Exact utility list for the mascot image: fluid, centered, above the blob.
+ Sized at 72% of the stage box so the circular wreath border never touches the floating chips. */
 const IMAGE_CLASS =
-  "relative z-10 w-full max-w-[280px] mx-auto h-auto object-contain select-none drop-shadow-2xl";
+  "relative z-10 w-[72%] mx-auto h-auto object-contain select-none drop-shadow-2xl";
 
 /** Positioned variant used behind the mascot inside the hero stage. */
 const BLOB_CLASS = `absolute inset-0 ${MASCOT_BLOB_CLASS}`;
@@ -28,7 +29,7 @@ const BOB_AMPLITUDE_PX = 10;
 
 /** Shared chip look for the three floating decorations. */
 const CHIP_CLASS =
-  "absolute z-20 flex items-center justify-center p-2.5 rounded-full bg-white shadow-md text-emerald-700";
+  "absolute z-20 flex items-center justify-center p-2.5 rounded-full bg-white shadow-md text-brand";
 
 /** Floating decoration keys. Literal union so a missing icon mapping stays a compile error. */
 type FloatingIconKey = "os" | "patte" | "etoile";
@@ -43,8 +44,8 @@ interface FloatingIcon {
 }
 
 const FLOATING_ICONS: readonly FloatingIcon[] = [
-  { key: "os", icon: Bone, positionClass: "-left-3 top-10", duration: 3 },
-  { key: "patte", icon: PawPrint, positionClass: "-right-2 top-6", duration: 3.8 },
+  { key: "os", icon: Bone, positionClass: "-left-2 top-12", duration: 3 },
+  { key: "patte", icon: PawPrint, positionClass: "-right-2 top-10", duration: 3.8 },
   { key: "etoile", icon: Sparkles, positionClass: "bottom-12 right-0", duration: 4.5 },
 ];
 
@@ -59,7 +60,7 @@ export function CharlieMascotStage() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="relative mx-auto flex w-full max-w-[280px] items-center justify-center md:max-w-[320px]">
+    <div className="relative mx-auto flex aspect-square w-full max-w-[300px] items-center justify-center md:max-w-[350px]">
       <motion.div
         aria-hidden="true"
         className={BLOB_CLASS}

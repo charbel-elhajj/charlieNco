@@ -5,17 +5,23 @@
    Components must consume the generated utilities (bg-brand, text-bark, ...).
 --------------------------------------------------------------------------- */
 @theme {
-  /* Brand / primary: Warm Forest Sage */
-  --color-brand: #3b6e52;
-  --color-brand-deep: #2c5440;
-  --color-brand-soft: #e8f0ea;
+  /* Brand / primary: Olive leaf (sampled from the official logo artwork,
+     same olive as BRAND_GREEN in src/lib/email.ts: #4d5620) */
+  --color-brand: #4d5620;
+  --color-brand-deep: #3a4118;
+  --color-brand-soft: #eff2e6;
   /* Featured card tint (used at /50 opacity for a subtle wash) */
-  --color-brand-tint: #ecfdf5;
+  --color-brand-tint: #f2f4ea;
 
   /* Secondary / accent: Warm Butter Biscuit + Terracotta */
-  --color-biscuit: #f4a261;
+  /* Lightened butter yellow (logo blossom family) so cream-on-brand and
+     biscuit-on-brand text both clear WCAG AA (≥ 4.5:1). */
+  --color-biscuit: #f2c258;
   --color-biscuit-soft: #fdf1e4;
-  --color-terracotta: #e76f51;
+  /* Secondary / accent: Warm Butter Biscuit + earthy paw brown (sampled
+     from the logo) — dark enough to clear WCAG AA as text on cream,
+     biscuit-soft and card, and as cream text on filled buttons. */
+  --color-terracotta: #85562d;
 
   /* Surface */
   --color-cream: #fdfbf7;

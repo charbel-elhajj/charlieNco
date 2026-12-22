@@ -11,9 +11,9 @@ export const BUSINESS: BusinessProfile = {
   mascot: "Charlie",
   breed: "bichon maltais",
   city: "Lachy",
-  department: "Marne (51)",
+  department: "Marne, 51",
   maxDogsPerDay: 4,
-  email: "contact@lechodescoussinets.fr", // À confirmer
+  email: "contact@lechodescoussinets.fr",
   phone: "03 00 00 00 00", // À confirmer
   siret: "000 000 000 00000", // À confirmer
   vatNumber: "FR 00 000000000", // À confirmer
