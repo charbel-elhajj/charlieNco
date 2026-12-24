@@ -9,8 +9,8 @@ export interface WizardStep {
 
 /** Ordered funnel definition shared by the tracker, wizard and copy. */
 export const WIZARD_STEPS: readonly WizardStep[] = [
-  { id: "profil", label: "Profil", title: "D'abord, le profil de votre loulou" },
-  { id: "temperament", label: "Tempérament", title: "Vivre en meute familiale" },
+  { id: "profil", label: "Profil", title: "Le profil de votre loulou" },
+  { id: "temperament", label: "Tempérament", title: "Son caractère" },
   { id: "sante", label: "Santé", title: "La visite chez le vétérinaire" },
   { id: "verdict", label: "Verdict", title: "Le verdict de Charlie" },
 ] as const;

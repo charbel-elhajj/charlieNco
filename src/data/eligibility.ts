@@ -9,7 +9,7 @@ export const TEMPERAMENT_QUESTIONS: readonly EligibilityQuestion[] = [
   {
     id: "sociable-congenères",
     label: "Votre chien est-il sociable avec ses congénères ?",
-    help: "À la maison, il partagera le jardin et les siestes avec trois autres chiens maximum.",
+    help: "",
   },
   {
     id: "calme-petits-chiens",
@@ -22,7 +22,7 @@ export const HEALTH_QUESTIONS: readonly EligibilityQuestion[] = [
   {
     id: "vaccinations-a-jour",
     label: "Ses vaccinations sont-elles à jour, y compris la toux du chenil ?",
-    help: "Le certificat vétérinaire sera demandé à l'arrivée.",
+    help: "Le carnet de santé",
   },
   {
     id: "anti-parasitaires-a-jour",

@@ -16,7 +16,7 @@ export default function EligibilitePage() {
         <CharlieAvatar src={MASCOT_EMBLEM_SRC} size="md" animation="hover" />
         <div>
           <p className="text-xs font-semibold uppercase tracking-wide text-terracotta">
-            Admission — {CAPACITY_NOTE}
+            Pre-admission
           </p>
           <h1
             id="admission-titre"
@@ -28,9 +28,7 @@ export default function EligibilitePage() {
       </div>
 
       <p className="mt-4 text-sm leading-7 text-muted">
-        Quatre étapes, deux minutes, et surtout beaucoup de flair : ce quiz remplace le test
-        d&apos;admission en personne. Répondez honnêtement — ici, pas de cage ni de compromis sur la
-        sociabilité et les vaccins.
+        Quatre étapes, deux minutes, à vous de jouer!
       </p>
 
       <div className="mt-8">
